@@ -1,0 +1,22 @@
+$TTL 300
+$ORIGIN cnet.
+
+@       IN  SOA ns1.cnet. hostmaster.cnet. (
+                2026111901 ; Serial
+                3600       ; Refresh
+                600        ; Retry
+                86400      ; Expire
+                300 )      ; Minimum TTL
+
+; Nameservers
+@       IN  NS  ns1.cnet.
+
+; Glue records for nameservers
+ns1     IN  A   10.0.0.1
+
+; Custom .cnet domains
+@       IN  A   10.0.0.2
+home    IN  A   10.0.0.3
+blog    IN  A   10.0.0.4
+
+portal  IN  CNAME   cyberdns.qzz.io.
