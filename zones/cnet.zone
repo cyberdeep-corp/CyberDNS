@@ -12,11 +12,11 @@ $ORIGIN cnet.
 @       IN  NS  ns1.cnet.
 
 ; Glue records for nameservers
-ns1     IN  A   10.0.0.1
+ns1     IN  A   127.0.0.1
+
+; Main Based
+@       IN  MX  10 mail.cnet.
 
 ; Custom .cnet domains
-@       IN  A   10.0.0.2
-home    IN  A   10.0.0.3
-blog    IN  A   10.0.0.4
-
-portal  IN  CNAME   cyberdns.qzz.io.
+test    IN  A   127.0.0.2
+mail    IN  A   127.0.0.3
