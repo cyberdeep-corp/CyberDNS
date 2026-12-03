@@ -260,28 +260,25 @@ class DNSShell(cmd.Cmd):
         """Stop both UDP and DoH servers and exit: quit"""
         return self.do_exit(arg)
 
-if __name__ == "__main__":
+def serve(addr="0.0.0.0"):
     logger = setup_logger()
     resolver = MultiZoneResolver("zones", logger)
 
     # 1. Start standard UDP DNS Server on port 53
-    udp_server = DNSServer(resolver, port=53, address="0.0.0.0", tcp=False)
+    udp_server = DNSServer(resolver, port=53, address=addr, tcp=False)
     udp_server.start_thread()
-    logger.info("UDP DNS server started on 0.0.0.0:53")
-    print("UDP DNS server running on 0.0.0.0:53")
+    logger.info(f"UDP DNS server started on {addr}:53")
+    print(f"UDP DNS server running on {addr}:53")
 
     # 2. Start HTTP DoH Server on port 8053
     DoHHandler.resolver = resolver
-    doh_server = ThreadingHTTPServer(("0.0.0.0", 8053), DoHHandler)
+    doh_server = ThreadingHTTPServer((addr, 8053), DoHHandler)
     doh_thread = threading.Thread(target=doh_server.serve_forever, daemon=True)
     doh_thread.start()
-    logger.info("DoH server started on http://0.0.0.0:8053")
-    print("DoH server running on http://0.0.0.0:8053")
+    logger.info(f"DoH server started on http://{addr}:8053")
+    print(f"DoH server running on http://{addr}:8053")
 
-    try:
-        DNSShell(resolver, udp_server, doh_server).cmdloop()
-    except KeyboardInterrupt:
-        print("\nStopping DNS and DoH servers...")
-        udp_server.stop()
-        doh_server.shutdown()
-        doh_server.server_close()
+    doh_server.serve_forever()
+
+if __name__ == "__main__":
+    serve("127.0.1.1")
